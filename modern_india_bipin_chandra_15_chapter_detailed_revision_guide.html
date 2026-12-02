@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern India (Bipin Chandra) — 15-Chapter Detailed Revision Guide</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* Simple Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .topbar-title { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+    .topbar-badge {
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; }
+    .rev-progress {
+      background: rgba(255,255,255,0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    /* Layout: Sidebar + Chapter Page */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      padding: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+    }
+    @media (max-width: 860px) {
+      .sidebar { position: static; max-height: none; }
+    }
+    .sidebar-search {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+    .ch-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .ch-nav-btn:hover { background: var(--indigo-soft); }
+    .ch-nav-btn.active {
+      background: var(--indigo);
+      color: #ffffff;
+    }
+    .ch-done-dot {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+    .ch-nav-btn.active .ch-done-dot { color: #a7f3d0; }
+
+    /* Main Chapter Page */
+    .page-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+    .mark-btn {
+      border: 1.5px solid var(--emerald);
+      background: #ffffff;
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mark-btn.done { background: var(--emerald); color: #ffffff; }
+
+    h1.ch-title { font-size: clamp(1.5rem, 2.8vw, 2rem); margin: 0 0 8px; line-height: 1.25; }
+    .ch-summary { color: var(--muted); margin: 0 0 20px; font-size: 0.98rem; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+
+    .sec-block { margin-bottom: 22px; }
+    .sec-block h2 {
+      font-size: 1.15rem;
+      color: var(--indigo);
+      margin: 0 0 8px;
+      border-left: 4px solid var(--indigo);
+      padding-left: 10px;
+    }
+    .sec-block ul { margin: 6px 0 0; padding-left: 20px; }
+    .sec-block li { margin-bottom: 6px; font-size: 0.95rem; }
+
+    /* Facts Table */
+    table.rev-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 0.9rem;
+    }
+    table.rev-table th, table.rev-table td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.rev-table th { background: #f1f5f9; font-weight: 800; }
+
+    /* Interactive Visual Widget Box inside Chapter */
+    .visual-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+    .visual-title { font-weight: 800; font-size: 0.95rem; margin: 0 0 10px; color: var(--ink); }
+
+    .meter-row { margin-bottom: 8px; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 3px; }
+    .meter-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.45s ease; }
+
+    @keyframes dashFlow { to { stroke-dashoffset: -48; } }
+    .flow-path { stroke-dasharray: 8 8; animation: dashFlow 1.4s linear infinite; }
+
+    /* Chapter Mini-Quiz */
+    .mini-quiz {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 22px;
+    }
+    .q-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      margin-bottom: 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .q-opt:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+    .q-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: #065f46; }
+    .q-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: #9f1239; }
+
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+    .pager-btn {
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .pager-btn:hover:not(:disabled) { background: var(--ink); color: #ffffff; }
+    .pager-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <span class="topbar-badge">Revision Guide</span>
+      <span>Modern India &mdash; Bipin Chandra (Chapters I&ndash;XV)</span>
+    </div>
+    <div class="topbar-right">
+      <span class="rev-progress" id="rev-progress">Revised: 0 / 15 Chapters</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <input type="text" class="sidebar-search" id="ch-search" placeholder="Filter chapters or topics...">
+      <div id="sidebar-list"></div>
+    </aside>
+
+    <main class="page-card" id="chapter-page"></main>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+      {
+        num: "Chapter I",
+        era: "18th Century Transition (Pages 1–16)",
+        title: "The Decline of the Mughal Empire",
+        summary: "Examines how the mighty Mughal Empire disintegrated after Aurangzeb's death in 1707, shrinking to a few square miles around Delhi by 1803.",
+        sections: [
+          {
+            heading: "1. Later Mughals & Court Politics (1707–1759)",
+            bullets: [
+              "<strong>Bahadur Shah I (1707–1712):</strong> Followed a policy of compromise—reversed Aurangzeb's narrow policies, restored Amber & Marwar (though denied high mansabs), gave Marathas <em>sardeshmukhi</em> (not <em>chauth</em>), and fought Banda Bahadur in Punjab.",
+              "<strong>Jahandar Shah (1712–1713):</strong> Weak ruler controlled by <em>wazir</em> <strong>Zulfiqar Khan</strong>, who abolished <em>jizyah</em>, granted Marathas <em>chauth &amp; sardeshmukhi</em> (1711), and promoted <em>ijarah</em> (revenue-farming).",
+              "<strong>Farrukh Siyar (1713–1719) &amp; Saiyid Brothers:</strong> Abdullah Khan (<em>wazir</em>) and Husain Ali Khan (<em>mir bakshi</em>), known as <strong>King Makers</strong>, deposed and killed Farrukh Siyar (1719), abolished <em>jizyah</em> &amp; pilgrim tax, and allied with Rajputs, Jats &amp; King Shahu (1719 treaty).",
+              "<strong>Muhammad Shah (1719–1748):</strong> Reign of nearly 30 years—last chance to save the Empire, but he was weak and frivolous. In 1724, <strong>Nizam-ul-Mulk</strong> left court to found Hyderabad, triggering physical break-up."
+            ]
+          },
+          {
+            heading: "2. Foreign Invasions & Loss of Empire",
+            bullets: [
+              "<strong>Nadir Shah (1738–1739):</strong> Ruler of Persia crushed the Mughal army at <strong>Karnal (13 Feb 1739)</strong>, ordered a massacre in Delhi, and looted ~₹70 crores including the <strong>Koh-i-nur diamond</strong> and <strong>Peacock Throne</strong>; annexed lands west of the Indus.",
+              "<strong>Ahmad Shah Abdali (1748–1767):</strong> Repeatedly invaded northern India; defeated the Marathas in the <strong>Third Battle of Panipat (1761)</strong>.",
+              "<strong>Shah Alam II (1759–1806):</strong> Joined Mir Qasim &amp; Shuja-ud-Daulah at the <strong>Battle of Buxar (1764)</strong>, became a British pensioner at Allahabad, and in <strong>1803</strong> the British occupied Delhi."
+            ]
+          },
+          {
+            heading: "3. Root Causes of Mughal Decline",
+            bullets: [
+              "<strong>Aurangzeb's Policies:</strong> Over-extension in the Deccan (25+ years fighting Marathas), conflict with Rajputs, Satnami/Jat/Sikh peasant uprisings, and reimposition of <em>jizyah</em>.",
+              "<strong>Jagirdari Crisis &amp; Nobility:</strong> Too many nobles chasing too few <em>jagirs</em> led to factionalism, appropriation of <em>khalisah</em> (crown) lands, and failure to maintain troops.",
+              "<strong>Economic &amp; Scientific Stagnation:</strong> Peasant oppression via <em>ijarah</em>, backward agriculture, neglect of navy/overseas trade, and <strong>absence of political nationalism</strong>."
+            ]
+          }
+        ],
+        facts: [
+          ["1707", "Death of Aurangzeb; Bahadur Shah I ascends throne"],
+          ["1713–1720", "Dominance of the Saiyid Brothers ('King Makers')"],
+          ["13 Feb 1739", "Battle of Karnal; Nadir Shah invades Delhi"],
+          ["1761", "Third Battle of Panipat (Abdali defeats Marathas)"],
+          ["1803", "British occupy Delhi; Mughal Emperor becomes a pensioner"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Who were known as the 'King Makers' in Later Mughal politics (1713–1720)?", opts: ["Zulfiqar Khan &amp; Asaf Jah", "Abdullah Khan &amp; Husain Ali Khan (Saiyid Brothers)", "Nadir Shah &amp; Abdali"], ans: 1, exp: "The Saiyid Brothers raised and deposed multiple Mughal emperors between 1713 and 1720." },
+          { q: "At which battle in 1739 did Nadir Shah defeat the Mughal army?", opts: ["Panipat", "Karnal", "Buxar"], ans: 1, exp: "Nadir Shah defeated Muhammad Shah's forces at Karnal on 13 February 1739." }
+        ]
+      },
+      {
+        num: "Chapter II",
+        era: "18th Century Transition (Pages 17–46)",
+        title: "Indian States and Society in the 18th Century",
+        summary: "Covers the rise of autonomous regional powers on Mughal debris, the Maratha Confederacy, and the economic, educational, and social life of 18th-century India.",
+        sections: [
+          {
+            heading: "1. Successor & Autonomous Regional States",
+            bullets: [
+              "<strong>Hyderabad (1724):</strong> Founded by <strong>Nizam-ul-Mulk Asaf Jah</strong>; practiced religious tolerance (Hindu Dewan Puran Chand). After his death (1748), Carnatic &amp; Hyderabad succession wars invited European interference.",
+              "<strong>Bengal:</strong> Made virtually independent by <strong>Murshid Quli Khan</strong> (fresh revenue settlement, <em>taccavi</em> loans, <em>khalisah</em> expansion) and <strong>Alivardi Khan</strong>, who stopped British/French fortification in Calcutta &amp; Chandranagore but neglected building a strong army.",
+              "<strong>Avadh (1722):</strong> Founded by <strong>Saadat Khan Burhan-ul-Mulk</strong> (1723 revenue settlement), succeeded by <strong>Safdar Jang</strong> (wazir in 1748); Lucknow emerged as a great cultural centre.",
+              "<strong>Mysore:</strong> <strong>Haidar Ali</strong> (modern arsenal at Dindigul 1755 with French help) and <strong>Tipu Sultan</strong> (1782–1799; new calendar, coinage, 'Tree of Liberty' at Seringapatam, Jacobin Club, modern muskets/navy, tolerated religions &amp; donated to Shringeri Temple).",
+              "<strong>Kerala:</strong> <strong>King Martanda Varma</strong> of Travancore (after 1729) defeated the Dutch, built a Western-model army, and made Trivandrum a centre of Sanskrit scholarship."
+            ]
+          },
+          {
+            heading: "2. Rajputs, Jats, Sikhs & Marathas",
+            bullets: [
+              "<strong>Rajputs:</strong> <strong>Raja Sawai Jai Singh of Amber</strong> (1681–1743) founded Jaipur on scientific lines and built astronomical observatories (Delhi, Jaipur, Ujjain, Varanasi, Mathura; <em>Zij Muhammadshahi</em>).",
+              "<strong>Jats:</strong> Reached zenith under <strong>Suraj Mal</strong> of Bharatpur (1756–1763, 'Plato of the Jat tribe').",
+              "<strong>Sikhs:</strong> Banda Bahadur's revolt (1708–15); 12 confederacies (<em>misls</em>); <strong>Ranjit Singh</strong> (Sukerchakia Misl) captured Lahore (1799) &amp; Amritsar (1802), built the second-best army in Asia.",
+              "<strong>Marathas:</strong> Peshwa era began with <strong>Balaji Vishwanath</strong> (1713); <strong>Baji Rao I</strong> (1720–40, guerrilla master) expanded into Malwa, Gujarat &amp; Bundelkhand; <strong>Balaji Baji Rao</strong> (1740–61) saw defeat at <strong>Panipat (14 Jan 1761)</strong>; <strong>Madhav Rao I</strong> (1761–72) restored power; later split among Gaekwad, Bhonsle, Holkar, Sindhia."
+            ]
+          },
+          {
+            heading: "3. Economy, Education & Society",
+            bullets: [
+              "<strong>Economy:</strong> Self-sufficient villages; India exported cotton/silk textiles, indigo, saltpetre, spices and imported silver/gold ('sink of precious metals'), though warfare &amp; science stagnation hurt growth.",
+              "<strong>Society &amp; Culture:</strong> Caste rigidity, patriarchy (except matrilineal Kerala), <em>purdah</em>, early marriage, <em>sati</em> (especially Bengal/Rajputana); yet strong Hindu-Muslim harmony, Urdu poetry (Mir, Sauda, Nazir), and Kangra/Rajput painting."
+            ]
+          }
+        ],
+        facts: [
+          ["1724 / 1722", "Hyderabad (Nizam-ul-Mulk) &amp; Avadh (Saadat Khan) founded"],
+          ["1755", "Haidar Ali sets up modern arsenal at Dindigul"],
+          ["14 Jan 1761", "Third Battle of Panipat; Maratha power shattered"],
+          ["1799 / 1802", "Ranjit Singh captures Lahore &amp; Amritsar"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Which 18th-century ruler planted a 'Tree of Liberty' at Seringapatam and joined a Jacobin Club?", opts: ["Haidar Ali", "Tipu Sultan", "Martanda Varma"], ans: 1, exp: "Tipu Sultan showed keen interest in the French Revolution and planted a Tree of Liberty at Seringapatam." },
+          { q: "Who founded the city of Jaipur and built five astronomical observatories?", opts: ["Suraj Mal", "Sawai Jai Singh", "Ranjit Singh"], ans: 1, exp: "Raja Sawai Jai Singh of Amber founded Jaipur and built observatories at Delhi, Jaipur, Ujjain, Varanasi, and Mathura." }
+        ]
+      },
+      {
+        num: "Chapter III",
+        era: "British Conquest (Pages 47–64)",
+        title: "The Beginnings of European Settlements",
+        summary: "Traces European arrival for spices and trade—Portuguese, Dutch, English, and French—and the 20-year Anglo-French Carnatic struggle.",
+        sections: [
+          {
+            heading: "1. Portuguese & Dutch in India",
+            bullets: [
+              "<strong>Sea Route (1498):</strong> Ottoman capture of Constantinople (1453) pushed Europe to find sea routes; <strong>Vasco da Gama</strong> reached Calicut in 1498 (cargo sold at 60x cost).",
+              "<strong>Portuguese:</strong> <strong>Alfonso d'Albuquerque</strong> captured Goa (1510); controlled Cochin, Diu, Daman; used naval force &amp; forcible conversion, losing power after 1588 Spanish Armada defeat.",
+              "<strong>Dutch EIC (1602):</strong> Focused on Indonesian Spice Islands; had depots at Surat, Masulipatam, Chinsura, Nagapatam; expelled from India by British by 1795."
+            ]
+          },
+          {
+            heading: "2. English East India Company (1600–1744)",
+            bullets: [
+              "<strong>Charter:</strong> Granted by Queen Elizabeth on <strong>31 December 1600</strong>; Captain Hawkins (1608) &amp; <strong>Sir Thomas Roe (1615)</strong> secured Mughal <em>farman</em> for factories at Surat, Agra, Broach, Ahmedabad.",
+              "<strong>Three Presidencies:</strong> <strong>Madras</strong> (1639 lease, Fort St. George), <strong>Bombay</strong> (1668 from Charles II), and <strong>Calcutta</strong> (1698 zamindari of Sutanati, Kalikata, Govindpur → Fort William).",
+              "<strong>Farman of 1717:</strong> Emperor Farrukh Siyar confirmed duty-free trade in Bengal (<em>dastaks</em>) and extended privileges to Gujarat &amp; Deccan."
+            ]
+          },
+          {
+            heading: "3. Anglo-French Carnatic Wars (1744–1763)",
+            bullets: [
+              "<strong>Dupleix's Strategy:</strong> French Governor-General at Pondicherry used disciplined Western-trained troops to intervene in Indian succession disputes (Battle of St. Thome 1746; Ambur 1749).",
+              "<strong>British Counter:</strong> <strong>Robert Clive</strong> captured <strong>Arcot (1751)</strong> with 500 men; Dupleix was recalled (1754).",
+              "<strong>Decisive End:</strong> British General <strong>Eyre Coote</strong> defeated French Count de Lally at the <strong>Battle of Wandiwash (22 Jan 1760)</strong>; <strong>Treaty of Paris (1763)</strong> ended French political power in India."
+            ]
+          }
+        ],
+        facts: [
+          ["1498", "Vasco da Gama lands at Calicut"],
+          ["1510", "Albuquerque captures Goa for Portugal"],
+          ["31 Dec 1600", "Queen Elizabeth grants Charter to English EIC"],
+          ["1717", "Farrukh Siyar's Farman grants duty-free Bengal trade"],
+          ["22 Jan 1760", "Battle of Wandiwash (Eyre Coote defeats Lally)"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Which decisive battle in January 1760 ended French political ambitions in India?", opts: ["Battle of Arcot", "Battle of Wandiwash", "Battle of St. Thome"], ans: 1, exp: "Eyre Coote defeated Count de Lally at Wandiwash on 22 January 1760." },
+          { q: "Which three villages did the English EIC acquire in 1698 to build Fort William (Calcutta)?", opts: ["Surat, Broach, Cambay", "Sutanati, Kalikata, Govindpur", "Madras, Masulipatam, Balasore"], ans: 1, exp: "The Company acquired the zamindari of Sutanati, Kalikata, and Govindpur in 1698." }
+        ]
+      },
+      {
+        num: "Chapter IV",
+        era: "British Conquest (Pages 65–87)",
+        title: "The British Conquest of India",
+        summary: "Details the 100-year conquest from Plassey (1757) and Buxar (1764) through Mysore, Maratha, Sindh, Punjab wars, Subsidiary Alliance, and Doctrine of Lapse.",
+        sections: [
+          {
+            heading: "1. Bengal: Plassey (1757), Buxar (1764) & Dual Govt",
+            bullets: [
+              "<strong>Battle of Plassey (23 June 1757):</strong> Misuse of <em>dastaks</em> and unauthorised fortification of Calcutta provoked Nawab <strong>Siraj-ud-Daulah</strong>. Clive conspired with Mir Jafar, Jagat Seth &amp; Rai Durlabh; only Mir Madan &amp; Mohan Lal fought.",
+              "<strong>Battle of Buxar (22 Oct 1764):</strong> Mir Qasim abolished internal duties to ensure equality, clashed with EIC, and allied with Shuja-ud-Daulah (Avadh) &amp; Shah Alam II—decisively defeated by British.",
+              "<strong>Dual System (1765–1772):</strong> Clive obtained <strong>Diwani</strong> (revenue) of Bengal, Bihar &amp; Orissa and controlled <strong>Nizamat</strong>—giving the Company <em>power without responsibility</em>, culminating in the terrible <strong>1770 Bengal Famine</strong>."
+            ]
+          },
+          {
+            heading: "2. Mysore, Marathas, Sindh & Punjab",
+            bullets: [
+              "<strong>Mysore Wars:</strong> 1st (1766–69, Haidar Ali reached Madras); 2nd (1780–84, Treaty of Mangalore); 3rd (1789–92, Treaty of Seringapatam—Tipu ceded half his territory); 4th (1799, Tipu died defending Seringapatam).",
+              "<strong>Maratha Wars:</strong> 1st (1775–82, Treaty of Salbai gave 20 yrs peace); 2nd (1803–05, Assaye/Laswari after Baji Rao II signed Treaty of Bassein 1802); 3rd (1817–18, Lord Hastings abolished Peshwaship).",
+              "<strong>Sindh (1843) &amp; Punjab (1845–49):</strong> Charles Napier annexed Sindh (1843). After Ranjit Singh's death (1839), 1st Anglo-Sikh War (Treaty of Lahore 1846) and 2nd War (1848–49) led Dalhousie to annex Punjab."
+            ]
+          },
+          {
+            heading: "3. Subsidiary Alliance & Doctrine of Lapse",
+            bullets: [
+              "<strong>Subsidiary Alliance (1798, Wellesley):</strong> Allied states paid for British troops, hosted a British Resident, and lost foreign/military sovereignty (Hyderabad 1798, Avadh 1801).",
+              "<strong>Doctrine of Lapse (1848–56, Dalhousie):</strong> Annexed states lacking a natural heir—<strong>Satara (1848)</strong>, <strong>Nagpur &amp; Jhansi (1854)</strong>; annexed <strong>Avadh (1856)</strong> on pretext of misgovernance."
+            ]
+          }
+        ],
+        facts: [
+          ["23 Jun 1757", "Battle of Plassey; Mir Jafar made puppet Nawab"],
+          ["22 Oct 1764", "Battle of Buxar; British become masters of Bengal"],
+          ["1765–1772", "Dual Government in Bengal (Diwani + Nizamat)"],
+          ["1798 / 1802", "Subsidiary Alliance (Hyderabad) &amp; Treaty of Bassein"],
+          ["1848–1856", "Dalhousie's Doctrine of Lapse (Satara, Jhansi, Nagpur, Avadh)"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Which battle established British mastery over Bengal, Bihar, and Orissa and led to the Diwani grant of 1765?", opts: ["Plassey (1757)", "Buxar (1764)", "Wandiwash (1760)"], ans: 1, exp: "The Battle of Buxar (22 Oct 1764) was militarily decisive and led to the 1765 Treaty of Allahabad." },
+          { q: "On what pretext did Lord Dalhousie annex Avadh in 1856?", opts: ["Doctrine of Lapse", "Misgovernance", "Subsidiary Alliance breach"], ans: 1, exp: "Since the Nawab of Avadh had heirs, Dalhousie annexed Avadh in 1856 alleging misgovernance." }
+        ]
+      },
+      {
+        num: "Chapter V",
+        era: "British Policies (Pages 88–106)",
+        title: "Structure of Govt & Economic Policies (1757–1857)",
+        summary: "Explains British Parliamentary Acts (1773–1833), One-way Free Trade, the Drain of Wealth, Railways/Telegraph (1853), and Land Revenue Systems.",
+        sections: [
+          {
+            heading: "1. Parliamentary Acts (1773–1833)",
+            bullets: [
+              "<strong>Regulating Act (1773):</strong> Subjected Court of Directors to British Govt supervision; created Governor-General of Bengal (Warren Hastings) &amp; Supreme Court at Calcutta.",
+              "<strong>Pitt's India Act (1784):</strong> Established 6-member <strong>Board of Control</strong> in London; subordinated Bombay &amp; Madras to Bengal.",
+              "<strong>Charter Acts (1813 &amp; 1833):</strong> 1813 ended Company's Indian trade monopoly (except tea &amp; China); 1833 ended tea/China monopoly too and centralized law-making in Governor-General-in-Council."
+            ]
+          },
+          {
+            heading: "2. Free Trade, Drain of Wealth & Transport",
+            bullets: [
+              "<strong>One-Way Free Trade (after 1813):</strong> British machine-made cotton flooded India duty-free while Indian handicrafts faced 70–80%+ duties in Britain.",
+              "<strong>Drain of Wealth:</strong> Company used Bengal revenues ('Investments') to buy Indian goods and export them to England with no material return (~£5.7 million drained in 1766–68 alone).",
+              "<strong>Railways &amp; Telegraph (1853):</strong> First railway Bombay–Thana (1853), first telegraph Calcutta–Agra (1853), uniform half-anna postal rate under Dalhousie—built primarily to link raw-material interiors to ports."
+            ]
+          },
+          {
+            heading: "3. Three Land Revenue Systems",
+            bullets: [
+              "<strong>Permanent Settlement (1793, Cornwallis):</strong> Bengal &amp; Bihar; zamindars made hereditary landlords paying 10/11th of rental rigidly on time.",
+              "<strong>Ryotwari (Munro &amp; Reed):</strong> Madras &amp; Bombay; direct settlement with cultivator (ryot), revised every 20–30 years; state claimed 45–55%.",
+              "<strong>Mahalwari:</strong> Gangetic valley, NW Provinces, Punjab; village/estate (<em>mahal</em>) settlement. All systems made land a salable, mortgageable commodity."
+            ]
+          }
+        ],
+        facts: [
+          ["1773 / 1784", "Regulating Act &amp; Pitt's India Act (Board of Control)"],
+          ["1813 / 1833", "Charter Acts ending EIC trade monopolies"],
+          ["1793", "Permanent Settlement in Bengal &amp; Bihar"],
+          ["1853", "First Railway (Bombay–Thana) &amp; Telegraph (Calcutta–Agra)"]
+        ],
+        visual: "revenue",
+        quiz: [
+          { q: "Which Act created the Board of Control to supervise the East India Company's Indian affairs?", opts: ["Regulating Act 1773", "Pitt's India Act 1784", "Charter Act 1833"], ans: 1, exp: "Pitt's India Act of 1784 set up the six-member Board of Control." },
+          { q: "In which year did India's first railway line (Bombay to Thana) open?", opts: ["1835", "1853", "1857"], ans: 1, exp: "The Bombay–Thana railway and Calcutta–Agra telegraph both opened in 1853." }
+        ]
+      },
+      {
+        num: "Chapter VI",
+        era: "British Policies (Pages 107–123)",
+        title: "Administrative Organisation & Social/Cultural Policy",
+        summary: "Details the three pillars of British rule (Civil Service, Army, Police), judicial unification, Conservative vs. Radical policies, and Modern Education.",
+        sections: [
+          {
+            heading: "1. Civil Service, Army, Police & Judiciary",
+            bullets: [
+              "<strong>Civil Service:</strong> Created by <strong>Cornwallis</strong> (banned private trade, high salaries ₹1500/mo); Indians excluded from posts >£500/yr (1793). Competitive exam introduced in <strong>1853</strong>.",
+              "<strong>Army &amp; Police:</strong> Bulk of army were Indian sepoys (265,900 of 311,400 in 1857) under British officers. Cornwallis modernized <em>thanas</em> under <em>darogas</em>.",
+              "<strong>Judiciary &amp; Rule of Law:</strong> Diwani &amp; Nizamat Adalats (1793); 1833 Law Commission under <strong>Lord Macaulay</strong> codified IPC/CPC. Equality before law had a major exception: Europeans tried only by European judges."
+            ]
+          },
+          {
+            heading: "2. Social Policy & Modern Education",
+            bullets: [
+              "<strong>Humanitarian Measures:</strong> Abolition of <strong>Sati (1829)</strong> by William Bentinck; suppression of female infanticide &amp; <em>thugs</em>; <strong>Hindu Widow Remarriage Act (1856)</strong>.",
+              "<strong>Education Debate (1813–1854):</strong> Charter Act 1813 allotted ₹1 lakh; <strong>Macaulay's Minute (1835)</strong> chose English medium &amp; 'downward filtration theory'; <strong>Wood's Despatch (1854)</strong> repudiated filtration and led to <strong>1857 Universities</strong> at Calcutta, Bombay, Madras."
+            ]
+          }
+        ],
+        facts: [
+          ["1793", "Cornwallis Code; Indians excluded from higher posts"],
+          ["1829", "Abolition of Sati by William Bentinck"],
+          ["1835", "Macaulay's Minute adopts English medium"],
+          ["1854 / 1857", "Wood's Despatch &amp; Founding of 3 Presidency Universities"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Which 1854 document asked the Government to take responsibility for mass education and led to universities in 1857?", opts: ["Macaulay's Minute", "Wood's Despatch", "Charter Act 1833"], ans: 1, exp: "The Educational Dispatch of 1854 (Wood's Despatch) led to Departments of Education and the 1857 universities." }
+        ]
+      },
+      {
+        num: "Chapter VII",
+        era: "Awakening & 1857 (Pages 124–132)",
+        title: "Social & Cultural Awakening (First Half 19th Century)",
+        summary: "Profiles Raja Rammohun Roy, Young Bengal (Derozio), Debendranath Tagore, Ishwar Chandra Vidyasagar, and early Western India reformers.",
+        sections: [
+          {
+            heading: "1. Raja Rammohun Roy & Brahmo Samaj",
+            bullets: [
+              "<strong>Synthesis of East &amp; West:</strong> Mastered 12+ languages; wrote <em>Gift to Monotheists</em> (1809) and <em>Precepts of Jesus</em> (1820).",
+              "<strong>Organisations:</strong> Founded <strong>Atmiya Sabha (1814)</strong> and <strong>Brahmo Sabha / Samaj (1828/29)</strong>—preached monotheism, opposed idolatry, caste rigidity, and led the crusade against <em>Sati</em>.",
+              "<strong>Modern Education &amp; Press:</strong> Helped David Hare found Hindu College (1817); pioneer of Indian journalism and political agitation."
+            ]
+          },
+          {
+            heading: "2. Young Bengal, Vidyasagar & Western India",
+            bullets: [
+              "<strong>Young Bengal (1820s–30s):</strong> Led by <strong>Henry Vivian Derozio</strong> at Hindu College; inspired by French Revolution to question orthodoxy and champion liberty.",
+              "<strong>Debendranath Tagore:</strong> Founded <strong>Tatvabodhini Sabha (1839)</strong> and revitalized Brahmo Samaj (1843).",
+              "<strong>Ishwar Chandra Vidyasagar:</strong> Sanskrit College principal who opened Sanskrit to non-Brahmins, spearheaded the <strong>1856 Widow Remarriage Act</strong>, and ran 35 girls' schools (Bethune School 1849).",
+              "<strong>Maharashtra:</strong> Paramahansa Mandali (1849), <strong>Jotiba Phule</strong> (1851 girls' school at Poona), Gopal Hari Deshmukh (<strong>'Lokahitawadi'</strong>), Dadabhai Naoroji."
+            ]
+          }
+        ],
+        facts: [
+          ["1809 / 1814", "Gift to Monotheists &amp; Atmiya Sabha (Rammohun Roy)"],
+          ["1828–29", "Brahmo Samaj founded"],
+          ["1839", "Tatvabodhini Sabha (Debendranath Tagore)"],
+          ["1851 / 1856", "Phule's Girls' School (Poona) &amp; Widow Remarriage Act"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Who founded the Tatvabodhini Sabha in 1839 to propagate Rammohun Roy's ideas?", opts: ["Keshub Chandra Sen", "Debendranath Tagore", "Henry Derozio"], ans: 1, exp: "Debendranath Tagore founded the Tatvabodhini Sabha in 1839." }
+        ]
+      },
+      {
+        num: "Chapter VIII",
+        era: "Awakening & 1857 (Pages 133–150)",
+        title: "The Revolt of 1857",
+        summary: "Analyses the causes, outbreak at Meerut, storm centres, Hindu-Muslim unity, and reasons for the failure of the 1857 uprising.",
+        sections: [
+          {
+            heading: "1. Accumulated Grievances & Immediate Spark",
+            bullets: [
+              "<strong>Economic &amp; Political Causes:</strong> Ruin of artisans, oppressive land revenue, peasant debt, annexation of <strong>Avadh (1856)</strong>, humiliation of Mughals &amp; Nana Sahib.",
+              "<strong>Religious &amp; Sepoy Grievances:</strong> Missionary propaganda, 1856 General Service Enlistment Act (overseas travel), abolition of <em>batta</em>, racial contempt.",
+              "<strong>Immediate Spark:</strong> New Enfield rifle's <strong>greased cartridges</strong> (beef &amp; pig fat). <strong>Mangal Pandey</strong> revolted at Barrackpore (29 March 1857); <strong>Meerut sepoys</strong> mutinied on <strong>10 May 1857</strong> and marched to Delhi."
+            ]
+          },
+          {
+            heading: "2. Storm Centres, Unity & Failure",
+            bullets: [
+              "<strong>Leadership:</strong> Delhi (Bahadur Shah II &amp; <strong>Bakht Khan</strong>), Kanpur (<strong>Nana Sahib &amp; Tantia Tope</strong>), Lucknow (<strong>Begum Hazrat Mahal</strong>), Jhansi (<strong>Rani Lakshmibai</strong>), Bihar (<strong>Kunwar Singh</strong>), Faizabad (<strong>Maulavi Ahmadullah</strong>).",
+              "<strong>Hindu-Muslim Unity:</strong> Complete cooperation; rebels banned cow-slaughter out of respect for Hindu sentiments.",
+              "<strong>Why It Failed:</strong> Most princes &amp; big zamindars ('breakwaters in the storm') stayed loyal to the British; lack of modern weapons, central coordination, and a forward-looking programme."
+            ]
+          }
+        ],
+        facts: [
+          ["29 Mar 1857", "Mangal Pandey revolts at Barrackpore"],
+          ["10 May 1857", "Outbreak of Revolt at Meerut; march to Delhi"],
+          ["20 Sep 1857", "British recapture Delhi; Bahadur Shah exiled to Rangoon"],
+          ["17 Jun 1858", "Rani Lakshmibai dies fighting on battlefield"]
+        ],
+        visual: "revolt",
+        quiz: [
+          { q: "Who led the Court of Soldiers and held real military command at Delhi during the 1857 Revolt?", opts: ["Kunwar Singh", "General Bakht Khan", "Maulavi Ahmadullah"], ans: 1, exp: "General Bakht Khan brought the Bareilly troops to Delhi and headed the Court of Soldiers." }
+        ]
+      },
+      {
+        num: "Chapter IX",
+        era: "Crown Rule (Pages 151–164)",
+        title: "Administrative Changes After 1858",
+        summary: "Examines the shift from Company to Crown (1858), Councils Act (1861), financial decentralisation, Divide & Rule, and reactionary post-1858 policies.",
+        sections: [
+          {
+            heading: "1. Constitutional & Financial Changes",
+            bullets: [
+              "<strong>Act of 1858:</strong> Power transferred from EIC to the <strong>British Crown</strong>; Secretary of State for India + 15-member India Council in London; Governor-General became <strong>Viceroy</strong>.",
+              "<strong>Indian Councils Act (1861):</strong> Enlarged Imperial Legislative Council with nominated non-officials—purely advisory with zero control over budget or executive.",
+              "<strong>Decentralisation &amp; Local Bodies:</strong> Lord Mayo (1870) &amp; Lytton (1877) separated provincial finances; <strong>Lord Ripon (1882)</strong> introduced elected non-officials in local bodies."
+            ]
+          },
+          {
+            heading: "2. Army, Princely States & Reactionary Policies",
+            bullets: [
+              "<strong>Army Reorganisation:</strong> Raised European-to-Indian ratio (1:2 Bengal, 2:5 Madras/Bombay); artillery kept European-only; invented 'martial' vs 'non-martial' races.",
+              "<strong>Princely States:</strong> Abandoned annexation; rewarded loyal princes ('breakwaters in the storm') while asserting British Paramountcy (Queen Victoria Empress 1876).",
+              "<strong>Reactionary Turn:</strong> Divide &amp; Rule (Hindu vs Muslim), hostility to educated Indians ('babus'), alliance with zamindars, Vernacular Press Act (1878, repealed 1882), Factory Acts (1881, 1891)."
+            ]
+          }
+        ],
+        facts: [
+          ["1858", "Government of India Act transfers rule to British Crown"],
+          ["1863", "Satyendranath Tagore becomes first Indian in ICS"],
+          ["1878 / 1882", "Vernacular Press Act passed (Lytton) &amp; repealed (Ripon)"],
+          ["1881 / 1891", "First &amp; Second Indian Factory Acts"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Who was the first Indian to qualify for the Indian Civil Service (ICS) in 1863?", opts: ["Surendranath Banerjea", "Satyendranath Tagore", "Dadabhai Naoroji"], ans: 1, exp: "Satyendranath Tagore (brother of Rabindranath Tagore) passed the ICS exam in 1863." }
+        ]
+      },
+      {
+        num: "Chapter X",
+        era: "Crown Rule (Pages 165–181)",
+        title: "India and Her Neighbours",
+        summary: "Traces British-Indian foreign policy toward Nepal, Burma, Afghanistan, Tibet, Sikkim, and Bhutan—driven by imperial defence and trade at India's expense.",
+        sections: [
+          {
+            heading: "1. Himalayan & Eastern Neighbours",
+            bullets: [
+              "<strong>Nepal (1814–1816):</strong> Border clashes led to war; 1816 treaty ceded Garhwal, Kumaon (Simla, Mussoorie, Nainital) and brought Gurkhas into British army.",
+              "<strong>Burma (3 Wars):</strong> 1st (1824–26, Treaty of Yandabo—ceded Arakan &amp; Tenasserim); 2nd (1852, Dalhousie annexed Pegu/Lower Burma); 3rd (1885, Upper Burma annexed under King Thibaw; Burma separated from India in 1935)."
+            ]
+          },
+          {
+            heading: "2. Afghanistan, Tibet, Sikkim & Bhutan",
+            bullets: [
+              "<strong>Afghanistan (Anglo-Russian Rivalry):</strong> 1st Afghan War (1838–42, disastrous Kabul retreat); 2nd (1878–80, Lytton vs Sher Ali, Treaty of Gandamak 1879, Ripon restored non-interference); 3rd (1919–21, Amanullah won foreign-policy independence).",
+              "<strong>Tibet, Sikkim &amp; Bhutan:</strong> <strong>Younghusband Expedition to Lhasa (1904)</strong> under Curzon; Sikkim made British protectorate (1861/1890); Bhutan ceded Bengal &amp; Assam <em>duars</em> (1865)."
+            ]
+          }
+        ],
+        facts: [
+          ["1824–26 / 1852 / 1885", "Three Anglo-Burmese Wars"],
+          ["1838–42 / 1878–80", "First &amp; Second Anglo-Afghan Wars"],
+          ["1904", "Younghusband Expedition to Lhasa (Tibet)"],
+          ["1865", "Indo-Bhutan Treaty ceding Bengal &amp; Assam duars"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Which Viceroy sent the 1904 Younghusband military expedition to Lhasa, Tibet?", opts: ["Lord Lytton", "Lord Curzon", "Lord Ripon"], ans: 1, exp: "Lord Curzon dispatched Francis Younghusband to Lhasa in March 1904." }
+        ]
+      },
+      {
+        num: "Chapter XI",
+        era: "Crown Rule (Pages 182–195)",
+        title: "Economic Impact of the British Rule",
+        summary: "Analyses how colonial rule transformed India into a raw-material colony—deindustrialisation, peasant debt, subinfeudation, stunted modern industry, and famines.",
+        sections: [
+          {
+            heading: "1. Deindustrialisation & Peasant Impoverishment",
+            bullets: [
+              "<strong>Ruin of Artisans:</strong> Cheap machine imports + railways ('steel rail' piercing self-sufficient villages) + loss of royal courts destroyed Dacca, Surat &amp; Murshidabad. Dependency on agriculture rose from 63.7% (1901) to 70% (1941).",
+              "<strong>Debt &amp; Landlordism:</strong> Rigid revenue collection drove peasants to moneylenders (rural debt rose from ₹300 cr in 1911 to ₹1,800 cr in 1937). Subinfeudation created up to 50 rent-receiving intermediaries in Bengal!"
+            ]
+          },
+          {
+            heading: "2. Stunted Modern Industries & Famines",
+            bullets: [
+              "<strong>Slow Industrialisation:</strong> First cotton mill in Bombay by Cowasjee Nanabhoy (1853); first jute mill at Rishra (1855); first steel produced only in 1913. Indigo oppression immortalised in Dinbandhu Mitra's <strong><em>Neel Darpan</em> (1860)</strong>.",
+              "<strong>Famines &amp; Poverty:</strong> Over 2.88 crore deaths in famines from 1854–1901 (worst in 1876–78 &amp; 1896–1900), plus 3 million in the 1943 Bengal Famine. Life expectancy in 1930s was just 32 years."
+            ]
+          }
+        ],
+        facts: [
+          ["1853 / 1855", "First Cotton Textile Mill (Bombay) &amp; Jute Mill (Rishra)"],
+          ["1860", "Dinbandhu Mitra's Neel Darpan on indigo oppression"],
+          ["1913", "First steel produced in India"],
+          ["1876–78 / 1943", "Severe famines across India &amp; Bengal"]
+        ],
+        visual: "drain",
+        quiz: [
+          { q: "Who started India's first cotton textile mill in Bombay in 1853?", opts: ["Jamsetji Tata", "Cowasjee Nanabhoy", "Dinbandhu Mitra"], ans: 1, exp: "Cowasjee Nanabhoy started the first textile mill in Bombay in 1853." }
+        ]
+      },
+      {
+        num: "Chapter XII",
+        era: "Freedom Struggle (Pages 196–214)",
+        title: "Growth of New India: Nationalist Movement 1858–1905",
+        summary: "Covers the rise of modern Indian nationalism, pre-Congress associations, founding of the INC (1885), Moderate methods, and economic critique.",
+        sections: [
+          {
+            heading: "1. Roots of Nationalism & Pre-Congress Bodies",
+            bullets: [
+              "<strong>Drivers:</strong> Clash of Indian &amp; British economic interests, administrative unification (railways, telegraph, post), modern Western thought, nationalist press (<em>Amrita Bazar Patrika, Kesari, Hindu</em>), Lytton's reactionary rule (1876–80), and the <strong>Ilbert Bill controversy (1883)</strong>.",
+              "<strong>Pre-Congress Associations:</strong> Landholders' Society (1837), East India Association (London, 1866 by <strong>Dadabhai Naoroji</strong>), Poona Sarvajanik Sabha (Ranade), and <strong>Indian Association (1876)</strong> by Surendranath Banerjea &amp; Anandamohan Bose."
+            ]
+          },
+          {
+            heading: "2. Founding of INC (1885) & Moderate Phase",
+            bullets: [
+              "<strong>First Session (Dec 1885, Bombay):</strong> Organised by A.O. Hume &amp; Indian leaders; presided over by <strong>W.C. Bonnerjee</strong> (72 delegates). Kadambini Ganguli addressed Congress in 1890.",
+              "<strong>Moderate Demands (1885–1905):</strong> Constitutional agitation ('No taxation without representation'), Indianisation of ICS, separation of judiciary &amp; executive, and Dadabhai Naoroji's <strong>Drain Theory</strong> exposure."
+            ]
+          }
+        ],
+        facts: [
+          ["1866 / 1876", "East India Assoc (Naoroji) &amp; Indian Assoc (Banerjea)"],
+          ["1883", "Ilbert Bill controversy under Lord Ripon"],
+          ["Dec 1885", "First INC Session at Bombay (W.C. Bonnerjee)"],
+          ["1892", "Indian Councils Act expands legislative councils"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Who founded the East India Association in London in 1866 and exposed the Drain of Wealth?", opts: ["G.K. Gokhale", "Dadabhai Naoroji", "Badruddin Tyabji"], ans: 1, exp: "Dadabhai Naoroji ('Grand Old Man of India') founded the East India Association in 1866." }
+        ]
+      },
+      {
+        num: "Chapter XIII",
+        era: "Freedom Struggle (Pages 215–234)",
+        title: "Religious & Social Reform After 1858",
+        summary: "Details late-19th-century reform movements: Brahmo Samaj, Prarthana Samaj, Vivekananda, Arya Samaj, Aligarh School, Akalis, Women & Caste struggles.",
+        sections: [
+          {
+            heading: "1. Hindu, Muslim, Parsi & Sikh Reform Movements",
+            bullets: [
+              "<strong>Ramakrishna &amp; Vivekananda:</strong> Ramakrishna Paramhansa preached oneness of all religions; <strong>Swami Vivekananda</strong> founded <strong>Ramakrishna Mission (1896)</strong> emphasizing social service and rational Vedanta.",
+              "<strong>Arya Samaj (1875):</strong> Founded by <strong>Swami Dayanand Saraswati</strong>; regarded Vedas as infallible, opposed idolatry, caste rigidity &amp; untouchability, promoted women's education.",
+              "<strong>Maharashtra &amp; South:</strong> Prarthana Samaj (Ranade, Bhandarkar), Viresalingam in South, Theosophical Society (Adyar 1886; <strong>Annie Besant</strong> 1893, Central Hindu School Benaras).",
+              "<strong>Aligarh, Parsis &amp; Sikhs:</strong> <strong>Sayyid Ahmad Khan</strong> founded MAO College at Aligarh (1875); Rehnumai Mazdayasan Sabha (1851, Parsis); <strong>Akali Movement (1920s)</strong> purified gurudwaras (Sikh Gurudwaras Act 1922/25)."
+            ]
+          },
+          {
+            heading: "2. Emancipation of Women & Anti-Caste Struggle",
+            bullets: [
+              "<strong>Women's Movement:</strong> Women marched in national struggles after 1918; All India Women's Conference (1927); Constitutional equality &amp; Hindu Succession/Marriage Acts (1955–56).",
+              "<strong>Struggle Against Caste:</strong> Gandhi's All India Harijan Sangh (1932), <strong>Dr. B.R. Ambedkar</strong>'s All India Depressed Classes Federation, and South India's Self-Respect Movement (1920s)."
+            ]
+          }
+        ],
+        facts: [
+          ["1875", "Arya Samaj (Dayanand) &amp; MAO College Aligarh (Sayyid Ahmad Khan)"],
+          ["1896", "Ramakrishna Mission founded by Swami Vivekananda"],
+          ["1922 / 1927", "Sikh Gurudwaras Act &amp; All India Women's Conference"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "In which year did Swami Vivekananda establish the Ramakrishna Mission for humanitarian social service?", opts: ["1875", "1886", "1896"], ans: 2, exp: "Swami Vivekananda founded the Ramakrishna Mission in 1896." }
+        ]
+      },
+      {
+        num: "Chapter XIV",
+        era: "Freedom Struggle (Pages 235–260)",
+        title: "Nationalist Movement 1905–1918",
+        summary: "Covers the Partition of Bengal (1905), Swadeshi & Boycott, Surat Split (1907), Revolutionary Terrorism, Muslim League (1906), Home Rule & Lucknow Pact (1916).",
+        sections: [
+          {
+            heading: "1. Partition of Bengal & Swadeshi (1905–1909)",
+            bullets: [
+              "<strong>Partition of Bengal (20 July 1905):</strong> Curzon split Bengal (effective <strong>16 Oct 1905</strong>) to weaken nationalism. Sparked <strong>Swadeshi &amp; Boycott</strong> (7 Aug 1905), <em>Bande Mataram</em>, <em>rakhi</em> unity, and National Council of Education (1906).",
+              "<strong>Militant Nationalists &amp; Surat Split (1907):</strong> Led by <strong>Lal-Bal-Pal</strong> (Lala Lajpat Rai, Bal Gangadhar Tilak, Bipin Chandra Pal) &amp; Aurobindo Ghose; split from Moderates at Surat (Dec 1907).",
+              "<strong>Muslim League (1906) &amp; Morley-Minto (1909):</strong> League founded at Dacca; 1909 Reforms introduced harmful <strong>separate electorates</strong>."
+            ]
+          },
+          {
+            heading: "2. Revolutionaries, WWI, Home Rule & Lucknow Pact",
+            bullets: [
+              "<strong>Revolutionary Terrorism:</strong> Abhinava Bharat (1904, Savarkar), Anushilan Samiti, Khudiram Bose &amp; Prafulla Chaki (1908), <strong>Ghadar Party (1913)</strong> in USA/Canada.",
+              "<strong>Home Rule Leagues (1915–16):</strong> Launched by <strong>Tilak</strong> ('Home Rule is my birth-right') and <strong>Annie Besant</strong>.",
+              "<strong>Lucknow Session (1916):</strong> Reunited Moderates &amp; Extremists and forged Congress–League unity (<strong>Lucknow Pact</strong>)."
+            ]
+          }
+        ],
+        facts: [
+          ["16 Oct 1905", "Partition of Bengal takes effect; day of mourning &amp; Swadeshi"],
+          ["1906 / 1907", "Muslim League founded (1906); Surat Split (1907)"],
+          ["1909 / 1913", "Morley-Minto Reforms &amp; Ghadar Party"],
+          ["1915–16", "Home Rule Leagues &amp; Lucknow Pact (1916)"]
+        ],
+        visual: "none",
+        quiz: [
+          { q: "Which 1916 event reunited the Moderate and Extremist wings of the Congress and forged Congress–League unity?", opts: ["Surat Session", "Lucknow Session", "Calcutta Session"], ans: 1, exp: "At the Lucknow Session of December 1916, both wings reunited and signed the Lucknow Pact." }
+        ]
+      },
+      {
+        num: "Chapter XV",
+        era: "Freedom Struggle (Pages 261–307)",
+        title: "Struggle for Swaraj (1919–1947)",
+        summary: "Chronicles the Gandhian Era: Rowlatt & Jallianwala Bagh (1919), Non-Cooperation, Dandi March, Civil Disobedience, 1935 Act, Quit India (1942), INA, and Independence.",
+        sections: [
+          {
+            heading: "1. Gandhi's Early Satyagrahas & Non-Cooperation (1917–1924)",
+            bullets: [
+              "<strong>Early Struggles:</strong> <strong>Champaran (1917)</strong> indigo peasants, <strong>Ahmedabad Mill Strike (1918)</strong> 35% wage hike, <strong>Kheda (1918)</strong> revenue relief.",
+              "<strong>1919 Crisis:</strong> Montagu-Chelmsford Reforms (Dyarchy); <strong>Rowlatt Act</strong> (detention without trial); <strong>Jallianwala Bagh Massacre (13 Apr 1919)</strong> by General Dyer—Tagore renounced knighthood.",
+              "<strong>Khilafat &amp; Non-Cooperation (1920–22):</strong> Boycott of schools, courts, foreign cloth; suspended by Gandhi after <strong>Chauri Chaura (5 Feb 1922)</strong>. Followed by <strong>Swarajists</strong> (C.R. Das, Motilal Nehru)."
+            ]
+          },
+          {
+            heading: "2. Poorna Swaraj, Dandi March & 1935 Act (1927–1939)",
+            bullets: [
+              "<strong>Simon Commission (1927) &amp; Nehru Report (1928):</strong> Boycotted across India; HSRA revolutionaries (Bhagat Singh, Azad, Rajguru).",
+              "<strong>Lahore (1929) &amp; Dandi March (12 Mar 1930):</strong> Poorna Swaraj declared (26 Jan 1930 first Independence Day); Gandhi walked 200 miles to break the salt law; Gandhi-Irwin Pact (1931).",
+              "<strong>Govt of India Act (1935):</strong> Provincial Autonomy; Congress formed ministries in 7 of 11 provinces (1937)."
+            ]
+          },
+          {
+            heading: "3. Quit India (1942), INA & Independence (1947)",
+            bullets: [
+              "<strong>Quit India (8 Aug 1942):</strong> After Cripps Mission failed, AICC passed Quit India ('Do or Die'); parallel governments formed across UP, Bihar, Bengal, Maharashtra.",
+              "<strong>Netaji &amp; Post-War Upsurge:</strong> <strong>Subhas Chandra Bose</strong> led the <strong>Azad Hind Fauj (INA)</strong>; 1945–46 INA Red Fort trials &amp; <strong>RIN Naval Mutiny (Feb 1946)</strong>.",
+              "<strong>Freedom &amp; Partition:</strong> Cabinet Mission (1946), Mountbatten Plan (3 June 1947), and <strong>Independence on 15 August 1947</strong>."
+            ]
+          }
+        ],
+        facts: [
+          ["13 Apr 1919", "Jallianwala Bagh Massacre at Amritsar"],
+          ["1920–1922", "Non-Cooperation &amp; Khilafat Movement"],
+          ["12 Mar 1930", "Dandi Salt March begins (Second Civil Disobedience)"],
+          ["8 Aug 1942", "Quit India Resolution ('Do or Die')"],
+          ["15 Aug 1947", "India attains Independence"]
+        ],
+        visual: "timeline",
+        quiz: [
+          { q: "Why did Mahatma Gandhi suspend the Non-Cooperation Movement in February 1922?", opts: ["Gandhi-Irwin Pact", "Chauri Chaura incident", "Jallianwala Bagh"], ans: 1, exp: "After a crowd burnt a police station at Chauri Chaura (5 Feb 1922), Gandhi suspended the movement." },
+          { q: "At which 1929 Congress session was 'Poorna Swaraj' (Complete Independence) declared as the goal?", opts: ["Calcutta", "Lahore", "Karachi"], ans: 1, exp: "Under Jawaharlal Nehru's presidency at Lahore (Dec 1929), Congress declared Poorna Swaraj." }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+    const revised = new Set();
+
+    function renderSidebar(filterText = "") {
+      const list = document.getElementById("sidebar-list");
+      list.innerHTML = "";
+      const q = filterText.trim().toLowerCase();
+      CHAPTERS.forEach((ch, idx) => {
+        const hay = `${ch.num} ${ch.title} ${ch.summary}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ch-nav-btn" + (idx === currentIdx ? " active" : "");
+        btn.innerHTML = `<span>${ch.num}: ${ch.title}</span><span class="ch-done-dot">${revised.has(idx) ? "✓" : ""}</span>`;
+        btn.addEventListener("click", () => {
+          currentIdx = idx;
+          renderSidebar(document.getElementById("ch-search").value);
+          renderPage();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function buildVisual(type) {
+      if (type === "revenue") {
+        return `
+          <div class="visual-box">
+            <div class="visual-title">Interactive Visual: 1793 Permanent Settlement Produce Split (John Shore's Estimate)</div>
+            <div class="meter-row"><div class="meter-head"><span>British Government</span><span>45%</span></div><div class="meter-track"><div class="meter-fill" style="width:45%;background:#be123c;"></div></div></div>
+            <div class="meter-row"><div class="meter-head"><span>Zamindars &amp; Intermediaries</span><span>15%</span></div><div class="meter-track"><div class="meter-fill" style="width:15%;background:#d97706;"></div></div></div>
+            <div class="meter-row"><div class="meter-head"><span>Actual Cultivator (Ryot)</span><span>40%</span></div><div class="meter-track"><div class="meter-fill" style="width:40%;background:#047857;"></div></div></div>
+          </div>`;
+      }
+      if (type === "revolt") {
+        return `
+          <div class="visual-box">
+            <div class="visual-title">Storm Centres of 1857 (Click to Inspect)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" id="v-revolt-btns">
+              <button type="button" class="mark-btn" data-vr="Delhi: Bahadur Shah II &amp; General Bakht Khan (Court of Soldiers)">Delhi</button>
+              <button type="button" class="mark-btn" data-vr="Kanpur: Nana Sahib, Tantia Tope &amp; Azimullah">Kanpur</button>
+              <button type="button" class="mark-btn" data-vr="Lucknow: Begum Hazrat Mahal (proclaimed son Birjis Kadr Nawab)">Lucknow</button>
+              <button type="button" class="mark-btn" data-vr="Jhansi &amp; Gwalior: Rani Lakshmibai &amp; Tantia Tope">Jhansi</button>
+              <button type="button" class="mark-btn" data-vr="Bihar (Arrah): Kunwar Singh of Jagdishpur">Bihar</button>
+            </div>
+            <div id="v-revolt-out" style="font-size:0.9rem;font-weight:600;color:var(--indigo);">Click a centre above to view its leadership.</div>
+          </div>`;
+      }
+      if (type === "drain") {
+        return `
+          <div class="visual-box" style="text-align:center;">
+            <div class="visual-title">Animated Colonial Drain of Wealth (Post-1813)</div>
+            <svg viewBox="0 0 380 120" width="360" xmlns="http://www.w3.org/2000/svg" aria-label="Drain of Wealth Animation">
+              <rect x="10" y="25" width="110" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="65" y="55" text-anchor="middle" font-weight="800" font-size="12" fill="#92400e">INDIA</text>
+              <text x="65" y="74" text-anchor="middle" font-size="10" fill="#475569">Raw Materials + Taxes</text>
+              <rect x="260" y="25" width="110" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="315" y="55" text-anchor="middle" font-weight="800" font-size="12" fill="#0369a1">BRITAIN</text>
+              <text x="315" y="74" text-anchor="middle" font-size="10" fill="#475569">Machine Goods</text>
+              <path d="M 122 45 Q 190 15 258 45" fill="none" stroke="#be123c" stroke-width="2.5" class="flow-path"/>
+              <text x="190" y="20" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">Tribute &amp; Raw Cotton &rarr;</text>
+              <path d="M 258 75 Q 190 105 122 75" fill="none" stroke="#4338ca" stroke-width="2.5" class="flow-path"/>
+              <text x="190" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#4338ca">&larr; Duty-Free Mill Cloth</text>
+            </svg>
+          </div>`;
+      }
+      if (type === "timeline") {
+        return `
+          <div class="visual-box">
+            <div class="visual-title">Quick Gandhian Era Sequence (1917 &rarr; 1947)</div>
+            <div style="font-size:0.88rem;font-weight:600;color:var(--ink);">
+              1917 Champaran &rarr; 1919 Rowlatt / Jallianwala Bagh &rarr; 1920–22 Non-Cooperation &rarr; 1929 Poorna Swaraj &rarr; 1930 Dandi March &rarr; 1935 Govt of India Act &rarr; 1942 Quit India &amp; INA &rarr; 1947 Independence
+            </div>
+          </div>`;
+      }
+      return "";
+    }
+
+    function renderPage() {
+      const ch = CHAPTERS[currentIdx];
+      const page = document.getElementById("chapter-page");
+      const isDone = revised.has(currentIdx);
+
+      const sectionsHtml = ch.sections.map(s => `
+        <div class="sec-block">
+          <h2>${s.heading}</h2>
+          <ul>${s.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        </div>
+      `).join("");
+
+      const factsHtml = `
+        <div class="sec-block">
+          <h2>Key Dates &amp; Landmarks</h2>
+          <table class="rev-table">
+            <thead><tr><th style="width:28%;">Year / Date</th><th>Event / Significance</th></tr></thead>
+            <tbody>${ch.facts.map(f => `<tr><td><strong>${f[0]}</strong></td><td>${f[1]}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>
+      `;
+
+      page.innerHTML = `
+        <div class="page-meta">
+          <span class="badge">${ch.num} &bull; ${ch.era}</span>
+          <button type="button" class="mark-btn ${isDone ? "done" : ""}" id="mark-rev-btn">${isDone ? "✓ Revised" : "Mark as Revised"}</button>
+        </div>
+        <h1 class="ch-title">${ch.title}</h1>
+        <p class="ch-summary">${ch.summary}</p>
+        ${sectionsHtml}
+        ${buildVisual(ch.visual)}
+        ${factsHtml}
+        <div class="mini-quiz" id="ch-quiz">
+          <div class="visual-title">Quick Recall Check (${ch.num})</div>
+        </div>
+        <div class="pager">
+          <button type="button" class="pager-btn" id="prev-btn" ${currentIdx === 0 ? "disabled" : ""}>&larr; Previous Chapter</button>
+          <span style="font-size:0.85rem;color:var(--muted);font-weight:700;">Page ${currentIdx + 1} of ${CHAPTERS.length}</span>
+          <button type="button" class="pager-btn" id="next-btn" ${currentIdx === CHAPTERS.length - 1 ? "disabled" : ""}>Next Chapter &rarr;</button>
+        </div>
+      `;
+
+      // Wire Mark Revised
+      document.getElementById("mark-rev-btn").addEventListener("click", () => {
+        if (revised.has(currentIdx)) revised.delete(currentIdx);
+        else revised.add(currentIdx);
+        document.getElementById("rev-progress").textContent = `Revised: ${revised.size} / ${CHAPTERS.length} Chapters`;
+        renderSidebar(document.getElementById("ch-search").value);
+        renderPage();
+      });
+
+      // Wire Visual Revolt buttons if present
+      document.querySelectorAll("#v-revolt-btns button").forEach(b => {
+        b.addEventListener("click", () => {
+          document.getElementById("v-revolt-out").textContent = b.dataset.vr;
+        });
+      });
+
+      // Wire Quiz
+      const qBox = document.getElementById("ch-quiz");
+      ch.quiz.forEach(item => {
+        const qWrap = document.createElement("div");
+        qWrap.style.marginBottom = "12px";
+        qWrap.innerHTML = `<div style="font-weight:700;margin-bottom:6px;font-size:0.92rem;">${item.q}</div>`;
+        const exp = document.createElement("div");
+        exp.style.display = "none";
+        exp.style.fontSize = "0.85rem";
+        exp.style.color = "var(--muted)";
+        exp.style.marginTop = "4px";
+        exp.textContent = item.exp;
+
+        const btns = [];
+        let locked = false;
+        item.opts.forEach((opt, oi) => {
+          const ob = document.createElement("button");
+          ob.type = "button";
+          ob.className = "q-opt";
+          ob.innerHTML = opt;
+          ob.addEventListener("click", () => {
+            if (locked) return;
+            locked = true;
+            if (oi === item.ans) ob.classList.add("correct");
+            else { ob.classList.add("wrong"); btns[item.ans].classList.add("correct"); }
+            exp.style.display = "block";
+          });
+          btns.push(ob);
+          qWrap.appendChild(ob);
+        });
+        qWrap.appendChild(exp);
+        qBox.appendChild(qWrap);
+      });
+
+      // Wire Prev/Next
+      document.getElementById("prev-btn").addEventListener("click", () => {
+        if (currentIdx > 0) {
+          currentIdx--;
+          renderSidebar(document.getElementById("ch-search").value);
+          renderPage();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      document.getElementById("next-btn").addEventListener("click", () => {
+        if (currentIdx < CHAPTERS.length - 1) {
+          currentIdx++;
+          renderSidebar(document.getElementById("ch-search").value);
+          renderPage();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    }
+
+    document.getElementById("ch-search").addEventListener("input", e => renderSidebar(e.target.value));
+    renderSidebar();
+    renderPage();
+  </script>
+</body>
+</html>
